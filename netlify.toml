@@ -1,0 +1,10 @@
+[build]
+  command = "python3 staging/build.py"
+  publish = "staging/dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Content-Security-Policy = "form-action 'none'"
+    Cache-Control = "no-cache"
