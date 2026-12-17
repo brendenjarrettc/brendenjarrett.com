@@ -1,7 +1,7 @@
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from io import BytesIO
-from build import render, DOCS
+from build import render, DOCS, stylesheet
 
 class Stage(SimpleHTTPRequestHandler):
     def __init__(self, *args):
@@ -14,6 +14,13 @@ class Stage(SimpleHTTPRequestHandler):
         super().end_headers()
 
     def send_head(self):
+        if self.path.split("?")[0] == "/assets/css/stage.css":
+            data = stylesheet().encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/css")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            return BytesIO(data)
         path = Path(self.translate_path(self.path))
         if path.is_dir() and self.path.split('?')[0].endswith('/'):
             path /= 'index.html'

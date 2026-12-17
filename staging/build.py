@@ -1,4 +1,5 @@
 """Build an isolated copy of the site for the Netlify staging branch."""
+from design import layout, stylesheet
 from pathlib import Path
 import re
 import shutil
@@ -17,7 +18,7 @@ def render(path):
     html = html.replace('<title>', '<title>[Staging] ').replace('<form class="contact-form"', '<p>Staging · Message delivery disabled.</p><form class="contact-form"')
     if "googletagmanager.com" in html or "formspree.io" in html:
         raise ValueError(f"Production integration still present in {path}")
-    return html
+    return layout(html, path.relative_to(DOCS).as_posix()) if path.is_relative_to(DOCS) else html
 
 
 if __name__ == "__main__":
@@ -27,3 +28,4 @@ if __name__ == "__main__":
     for page in DOCS.rglob("*.html"):
         (OUTPUT / page.relative_to(DOCS)).write_text(render(page))
     (OUTPUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
+    (OUTPUT / "assets/css/stage.css").write_text(stylesheet())
