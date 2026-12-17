@@ -1,4 +1,5 @@
 """Build an isolated copy of the site for the Netlify staging branch."""
+from archive import page as decorate
 from design import layout, stylesheet
 from pathlib import Path
 import re
@@ -18,10 +19,11 @@ def render(path):
     html = html.replace('<title>', '<title>[Staging] ').replace('<form class="contact-form"', '<p>Staging · Message delivery disabled.</p><form class="contact-form"')
     if "googletagmanager.com" in html or "formspree.io" in html:
         raise ValueError(f"Production integration still present in {path}")
-    return layout(html, path.relative_to(DOCS).as_posix()) if path.is_relative_to(DOCS) else html
+    route = path.relative_to(DOCS).as_posix() if path.is_relative_to(DOCS) else "index.html"
+    return decorate(layout(html, route), route)
 
 
-if __name__ == "__main__":
+def build():
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
     shutil.copytree(DOCS, OUTPUT, ignore=shutil.ignore_patterns("CNAME", ".nojekyll"))
@@ -29,3 +31,10 @@ if __name__ == "__main__":
         (OUTPUT / page.relative_to(DOCS)).write_text(render(page))
     (OUTPUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
     (OUTPUT / "assets/css/stage.css").write_text(stylesheet())
+    shutil.copytree(HERE / "tape", OUTPUT / "tape")
+    player = OUTPUT / "assets/js/player.js"
+    player.write_text(player.read_text().replace('>LISTEN<', '>Open player<').replace('location.href = current;', "sessionStorage.setItem('returnFocus','yes'); location.href = current;"))
+
+
+if __name__ == "__main__":
+    build()

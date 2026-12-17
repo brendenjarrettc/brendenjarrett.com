@@ -1,111 +1,26 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brenden Jarrett — Game Audio Composer</title>
-<style>
-*{box-sizing:border-box}
-body{background:#070e0c;color:#f4f6fc;font:15px Arial,sans-serif;margin:auto;width:min(86%,1150px);--blue:#82edb0}
-a{color:inherit;text-decoration:none}
-a:hover,a:focus-visible{color:var(--blue)}
-header,nav,section,footer,.row{display:flex;align-items:center;justify-content:space-between}
-header,section,footer{border-bottom:1px solid #242a34}
-header{height:90px}
-nav{gap:clamp(16px,3vw,46px);color:#c6ccda}
-.logo{width:42px;height:42px;background:var(--blue);mask:url(/assets/img/bj-logo-mask.png) center/contain no-repeat}
-section{position:relative;padding:clamp(70px,7vw,104px) 0}
-h1{font-size:clamp(68px,8vw,112px);line-height:.92;letter-spacing:-.065em;margin:0}
-h1:after{content:'';display:inline-block;width:.36em;height:.09em;background:var(--blue);margin-left:.07em}
-p{color:#bac4d4;font-size:clamp(16px,1.5vw,21px);margin:24px 0 34px}
-.listen{display:inline-flex;align-items:center;gap:13px;padding:15px 25px;background:var(--blue);color:#071910;font-weight:bold;border-radius:5px}
-.listen:hover,.listen:focus-visible{background:#bbffd5;color:#070e0c}
-canvas{position:absolute;right:-5%;width:61%;z-index:-1;mask-image:linear-gradient(90deg,transparent,black 25%,black 82%,transparent)}
-.row{margin:42px 0 24px}
-h2{font: bold 14px monospace;text-transform:uppercase;letter-spacing:.12em;margin:0}
-h2:before{content:'// ';color:var(--blue)}
-.row a,footer a{color:#82edb0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;font-size:19px}
-img{width:100%;display:block;margin-bottom:17px;border-radius:4px}
-.grid a:hover img{filter:brightness(1.17)}
-footer{margin-top:60px;padding:28px 0;border-top:1px solid #242a34;border-bottom:none;color:#99a4b7}
-@media(max-width:740px){
-body{width:90%}header{height:72px}.logo{width:29px}nav{font-size:13px;gap:3vw}
-section{padding:52px 0 0;display:block}h1{font-size:17vw}p{font-size:4.25vw;margin:19px 0 24px}
-canvas{display:block;position:relative;width:110%;right:5%;margin:-13px 0 -8px}
-.grid{grid-template-columns:1fr;gap:32px}.row{margin:28px 0 20px;font-size:13px}h2{font-size:12px}
-}
-.cue{font:12px monospace;letter-spacing:.11em;color:var(--blue);margin-bottom:22px}
-.actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.actions a:last-child{border-bottom:1px solid #648779;padding:8px 0}
-small{display:block;color:#b6c3bd;line-height:1.5;margin-top:7px;font-size:15px}
-dialog{color:inherit;background:#091710;width:min(90vw,820px);border:1px solid #385242;padding:18px}
-dialog::backdrop{background:#000d}
-dialog .row{margin:0 0 14px}
-dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0;margin-bottom:15px}
-button{background:none;color:inherit;border:1px solid #648779;padding:10px;cursor:pointer}
-dialog a{color:var(--blue)}
-@media(max-width:740px){.actions{gap:12px;font-size:14px}.listen{padding:14px}.cue{font-size:11px}canvas{margin-top:0}}
-</style>
-</head>
-<body>
-<header>
-<a class="logo" href="/" aria-label="Brenden Jarrett home"></a>
-<nav><a href="/music/">Music</a><a href="/videos/">Videos</a><a href="/articles/">Articles</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
-</header>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brenden Jarrett — Olympus Mons</title>
+<link rel="stylesheet" href="/assets/css/stage.css"></head>
+<body class="home">
+<nav class="site-nav"></nav>
 <main>
-<section>
-<div>
-<h1>Brenden<br>Jarrett</h1>
-<p>Synth Architect &amp; Game Audio Composer</p>
-<div class="cue">QUAILENTIME &nbsp; / &nbsp; TRACK 08 &nbsp; · &nbsp; 02:17</div>
-<div class="actions"><a class="listen" href="https://www.youtube.com/watch?v=8DyI5l0mcwQ"><svg width="12" height="14" aria-hidden="true"><path fill="currentColor" d="M0 0L12 7 0 14Z"/></svg>Watch Olympus Mons</a>
-<a href="/listen/?p=%2Fmusic%2Fquailentime%2F">Hear the album</a></div>
-</div>
-<canvas width="1500" height="880" aria-hidden="true"></canvas>
+<section class="transmission">
+<div class="stamp">● &nbsp; QUAILENTIME &nbsp; / &nbsp; TRACK 08</div>
+<h1>Olympus<br>Mons</h1>
+<p>A survivor follows a memory toward a derelict ship.</p>
+<div class="actions"><button class="primary" data-film="8DyI5l0mcwQ">▶ &nbsp; Watch Olympus Mons · 2:17</button>
+<a href="/music/quailentime/">Hear the album →</a></div>
+<div class="timecode">CAM 08 &nbsp; / &nbsp; SP &nbsp; 00:02:17</div>
 </section>
-<div class="row"><h2>Selected releases</h2><a href="/music/#albums-title">All music →</a></div>
-<div class="grid">
-<a href="/music/quailentime/"><img src="/assets/img/music/thumb/quailentime.jpg" alt="">Quailentime<small>A survivor follows a memory to a derelict ship.</small></a>
-<a href="/music/grandpas-clothes-ep/"><img src="/assets/img/music/thumb/grandpas-clothes.jpg" alt="">Grandpa’s Clothes EP<small>Four pieces that slowly lose their clarity.</small></a>
-<a href="/music/effervescent/"><img src="/assets/img/music/thumb/effervescent.jpg" alt="">Effervescent<small>Beats, ambience, piano and guitar under a misprinted sky.</small></a>
+<div class="nextline">Up next &nbsp; <a href="https://brendenjarrett.bandcamp.com/track/closing-the-shuttle-doors">09 / Closing the Shuttle Doors ↗</a></div>
+<h2>Selected recordings</h2>
+<div class="shelf">
+<a href="/music/grandpas-clothes-ep/"><img src="/assets/img/music/thumb/grandpas-clothes.jpg" alt="">Grandpa’s Clothes EP<small>Four pieces slowly losing their clarity.</small></a>
+<a href="/music/cleft/"><img src="/assets/img/music/thumb/cleft.jpg" alt="">Cleft<small>A small town disappears into the stars.</small></a>
+<a href="/music/acoldaus/"><img src="/assets/img/music/thumb/acoldaus.jpg" alt="">ACOLDAUS<small>The demos that survived a deleted year.</small></a>
 </div>
-</main>
-<footer>© Brenden Jarrett<a href="/contact/">Get in touch →</a></footer>
-<dialog aria-labelledby="track">
-<div class="row"><h2 id="track">Olympus Mons</h2><button type="button">Close ×</button></div>
-<iframe title="Olympus Mons music video" allow="autoplay; fullscreen" allowfullscreen></iframe>
-<div class="actions"><a href="https://www.youtube.com/watch?v=8DyI5l0mcwQ">Watch on YouTube ↗</a>
-<a href="/music/quailentime/">Explore Quailentime →</a></div>
-</dialog>
-<script>
-const video = document.querySelector('dialog');
-const frame = video.querySelector('iframe');
-document.querySelector('.listen').addEventListener('click', event => {
-  if (!video.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  event.preventDefault();
-  video.showModal();
-  frame.src = 'https://www.youtube-nocookie.com/embed/8DyI5l0mcwQ?autoplay=1&playsinline=1';
-});
-video.querySelector('button').onclick = () => video.close();
-video.onclose = () => frame.removeAttribute('src');
-
-const ctx = document.querySelector('canvas').getContext('2d');
-const {sin,cos} = Math;
-// Stack fine contours like the traces of a synthesizer display.
-for(let i=0;i<64;i++){
-  const t=i/63;
-  ctx.beginPath();
-  for(let x=0;x<=1500;x+=2){
-    const u=x/1500;
-    const envelope=sin(Math.PI*u)**2;
-    const wave=sin(10*u+4*t)+.54*cos(18*u-6*t)+.24*sin(29*u+5*t);
-    const y=450+envelope*((t-.5)*370+wave*166);
-    ctx.lineTo(x,y);
-  }
-  ctx.strokeStyle='hsl('+(146+23*t)+' 100% '+(45+26*t)+'%)';
-  ctx.lineWidth=1.85;
-  ctx.stroke();
-}
-</script>
-</body></html>
+<p><a href="/music/#albums-title">All releases →</a></p>
+</main><footer class="site-footer"></footer>
+<script src="/assets/js/player.js" defer></script></body></html>

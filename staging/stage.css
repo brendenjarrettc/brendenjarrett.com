@@ -83,3 +83,77 @@ body{width:90%}.site-nav{height:72px;font-size:13px}.site-nav ul{gap:3vw}.nav-lo
 .vid-play:hover .vid-icon{background:#19754a}
 .bj-listen{left:auto;right:18px;bottom:16px}
 .vid-play img[hidden]{display:none}
+
+/* Tape deck */
+:root{--accent:#d1fa84;--soft:#c1c6ac;--rule:#39412f;background:#0a0d08;color:#f3f4d9}
+body{width:min(88%,1240px);font-family:'Courier New',monospace;isolation:isolate}
+.site-nav,.brand,.actions,.nextline{display:flex;align-items:center}
+.brand{gap:12px;color:inherit;font-weight:700;font-size:18px;letter-spacing:-.04em}
+.site-nav{height:84px;font:14px 'Courier New',monospace;border-color:#a7af7b55}
+.site-nav ul{gap:2vw}.site-nav li a{color:#f0efd9}.site-nav li span{color:var(--accent);font-size:11px}
+.nav-logo{width:38px;height:38px}
+button,.primary,.open-album,.contact-form button,.bj-listen{font:700 13px 'Courier New',monospace;cursor:pointer}
+button:not(.vid-play,.lb-btn),.open-album,.actions a,.site-nav a{min-height:44px}
+.site-nav a,.actions a{display:inline-flex;align-items:center}
+#motion,#close,.copy{background:none;border:none;color:var(--accent);padding:0 6px}
+#motion:before{content:'≋ ';font-size:19px;vertical-align:middle}
+.corridor{position:absolute;inset:0 0 auto;height:390px;z-index:-1;pointer-events:none;background:url(/tape/hall.webp) center 49%/cover;opacity:.46;mask-image:linear-gradient(black,transparent)}
+.home .corridor{height:clamp(620px,51vw,800px);opacity:1;mask-image:linear-gradient(black 76%,transparent)}
+.corridor canvas{width:100%;height:100%;display:block}
+.corridor:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(#03060026 0 1px,transparent 1px 4px),linear-gradient(#080b06ed,transparent 32%),linear-gradient(90deg,#090b07ac,transparent 80%)}
+.home main{margin-top:0}
+.transmission{position:relative;min-height:calc(clamp(620px,51vw,800px) - 84px);display:flex;flex-direction:column;align-items:start;justify-content:center}
+h1,.card h2,.article h2,.feature h2{font-family:Arial,sans-serif;font-weight:700}
+.transmission h1{font-size:clamp(86px,9.6vw,158px);line-height:.86;letter-spacing:-.075em;margin:25px 0 4px;text-shadow:-2px 0 #ec453f55,2px 0 #74ffe766}
+.transmission h1:after{display:none}
+.stamp,.timecode,.nextline,small{font:13px/1.5 'Courier New',monospace;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}
+.timecode{position:absolute;right:0;bottom:32px;color:#eff7bc}
+.transmission p{color:#edeed9;font:18px/1.5 Arial;max-width:455px}
+.actions{gap:22px;margin-top:8px;flex-wrap:wrap}
+.primary,.open-album,.contact-form button,.bj-listen{display:inline-flex;align-items:center;background:var(--accent);color:#171c0c;border:none;border-radius:1px;padding:15px 19px}
+.primary:hover,.bj-listen:hover{background:white;color:black}
+.nextline{border-block:1px solid var(--rule);padding:22px 0;color:var(--soft);letter-spacing:.04em}
+.shelf,.feature{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.shelf img{margin-bottom:12px}
+.shelf a{color:inherit;font-size:18px}
+small{display:block;text-transform:none;letter-spacing:0;color:var(--soft)}
+img,.vid-play,.vid-frame{border-radius:0}
+.album-card img,.shelf img,.card-img img,.portrait img,.vid img,.about-photo{filter:grayscale(.5) sepia(.25);transition:filter .25s}
+a:hover img,.vid-play:hover img{filter:none}
+.prose,.about-text,.album-notes,.contact-note,.card-text,.about-list,.wsr-feature{font-family:Arial,sans-serif}
+.feature{grid-template-columns:1fr 1fr;align-items:center;border-block:1px solid var(--rule);padding:32px 0;margin:24px 0 50px}
+.feature h2{font-size:clamp(28px,4vw,58px);letter-spacing:-.06em;line-height:1;margin:16px 0;text-transform:none}
+.feature h2:before{content:none}
+.poster{background:url(/tape/hall.webp) 88% center/cover;position:relative;aspect-ratio:16/9;border:none;padding:0;width:100%}
+.poster img{width:100%;height:100%;object-fit:cover}
+.poster span{position:absolute;bottom:10px;left:10px;background:#070b04ef;color:white;padding:12px}
+.tracks li{border-bottom:1px solid var(--rule);padding:10px}
+.platforms{margin-top:16px}
+dialog{background:#10150d;color:white;border:1px solid var(--rule);width:min(92%,850px)}
+dialog::backdrop{background:#030602e8}
+#movie iframe{width:100%;aspect-ratio:16/9;border:0}
+.bj-bar,.bj-album select,.contact-form input,textarea{background:#13180f;border-color:var(--rule);border-radius:0}
+.copy,.vid a{font-size:13px}
+.vid:target{outline:1px solid var(--accent);outline-offset:6px}
+@media(max-width:1060px){.site-nav li span{display:none}}
+@media(max-width:800px){
+.site-nav{height:auto;flex-wrap:wrap;padding:10px 0 0;font-size:13px}
+.site-nav ul{order:3;width:100%;justify-content:space-between;gap:0}
+.nav-logo{width:30px;height:30px}
+.home .corridor{height:650px;background-position:83% center}
+.home .corridor:after{background:linear-gradient(#070903ef,transparent 38%,#0a0d08eb 71%),repeating-linear-gradient(#03060026 0 1px,transparent 1px 4px)}
+.transmission{min-height:505px;justify-content:end;padding:140px 0 22px}
+.transmission h1{font-size:clamp(62px,16vw,90px);margin-top:14px}
+.timecode{top:16px;bottom:auto;font-size:10px}
+.transmission p{font-size:16px;margin:12px 0}
+.actions{gap:4px 18px}.nextline{display:block;font-size:12px}.nextline a{display:block}
+.shelf,.feature{grid-template-columns:1fr}
+.feature{margin:12px 0;padding:16px 0;gap:14px;font-size:14px}
+.feature p{margin:8px 0}.feature h2{margin:8px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.poster img[hidden]{display:none}
+dialog a{display:inline-block;padding:10px 0}
+.bj-close{min-height:40px!important}
+.vid a{display:inline-block;margin-right:12px}
+.vid-play{background:url(/tape/hall.webp) 86% center/cover}
