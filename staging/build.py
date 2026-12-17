@@ -1,6 +1,7 @@
 """Build an isolated copy of the site for the Netlify staging branch."""
 from archive import page as decorate
 from design import layout, stylesheet
+from orbital import build_console
 from pathlib import Path
 import re
 import shutil
@@ -34,6 +35,7 @@ def build():
     shutil.copytree(HERE / "tape", OUTPUT / "tape")
     player = OUTPUT / "assets/js/player.js"
     player.write_text(player.read_text().replace('>LISTEN<', '>Open player<').replace('location.href = current;', "sessionStorage.setItem('returnFocus','yes'); location.href = current;"))
+    build_console(OUTPUT)
 
 
 if __name__ == "__main__":
